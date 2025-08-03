@@ -10,26 +10,35 @@ export interface ButtonProps {
   className?: string;
 }
 
+export interface PillProps {
+  label: string;
+  onClick?: () => void;
+}
+
+export interface Review {
+  name: string;
+  avatar: string;
+  rating: number;
+  comment: string;
+}
+
 export interface PropertyProps {
   name: string;
+  rating: number;
   address: {
-    state: string;
+    state?: string;
     city: string;
     country: string;
   };
-  rating: number;
+  image: string;
+  description: string;
   category: string[];
   price: number;
-  offers: {
+  discount?: string;
+  offers?: {
     bed: string;
     shower: string;
     occupants: string;
   };
-  image: string;
-  discount: string;
-}
-
-export interface PillProps {
-  label: string;
-  onClick?: () => void;
+  reviews: Review[];
 }
